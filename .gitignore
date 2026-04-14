@@ -4,3 +4,4 @@ dist/
 .superpowers/
 web/node_modules/
 web/dist/
+test-results/
