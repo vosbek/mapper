@@ -146,6 +146,52 @@ Zero-config persistence. Stores:
 10. User clicks the PostgreSQL node → drill-down shows table schema as an ERD
 11. Repeat until the ecosystem is mapped
 
+## Testing Strategy
+
+### Unit Tests
+- Static analyzer parsers: each manifest type (package.json, pom.xml, requirements.txt, go.mod, etc.) with real-world fixture files
+- Database layer: CRUD operations on repos, integrations, connections, cache
+- Graph data transformations: node/edge building, grouping by type, confidence scoring
+- CLI command parsing and argument validation
+
+### Integration Tests
+- Static analysis → Claude Code pipeline: verify handoff and structured output
+- WebSocket: CLI pushes updates, web UI receives and renders
+- Database round-trips: scan → store → serve → display consistency
+- Analysis cache: verify unchanged repos skip re-analysis
+
+### End-to-End Tests
+- Full scan workflow: point at a fixture repo → verify graph in browser contains expected nodes and edges
+- Explore workflow: scan → discover integration → explore it → verify graph grows
+- Drill-down views: database node → ERD renders correctly, API node → endpoints listed
+- Multi-repo mapping: scan two connected repos → verify repo-to-repo edges
+- Use Playwright for browser-based E2E tests against the web UI
+
+### Test Fixtures
+- Curated sample repos covering: Node.js, Python, Java, Go
+- Each fixture has known integrations (specific APIs, databases, libraries) for assertion
+- Include edge cases: monorepos, repos with no integrations, repos with only config-based integrations
+
+## Documentation
+
+### Mermaid Diagrams
+- **Architecture overview:** all three layers + data flow between them
+- **Analysis pipeline:** static analysis → Claude Code → structured output → SQLite
+- **User interaction flow:** scan → explore → drill-down state machine
+- **Data model ERD:** repos, integrations, connections, analysis_cache relationships
+- **WebSocket protocol:** message types and sequences between CLI and web UI
+
+### Developer Documentation
+- README.md: quick start, installation, usage examples
+- CONTRIBUTING.md: how to add a new manifest parser, how to add a new integration type
+- Architecture guide: how the layers connect, where to find what
+- API reference: CLI commands, WebSocket message format, database schema
+
+### User Documentation
+- Getting started guide with walkthrough
+- Command reference with examples
+- FAQ / troubleshooting
+
 ## What Makes This a Hackathon Winner
 
 - **Instant wow:** judges paste their own repo and watch the graph grow
