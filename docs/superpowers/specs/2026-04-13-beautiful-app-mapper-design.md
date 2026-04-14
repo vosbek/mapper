@@ -36,9 +36,9 @@ Three layers plus persistence:
 The entry point and workflow engine.
 
 **Commands:**
-- `beautiful scan <path>` — analyze a local repo, discover its integrations
-- `beautiful explore <node-id>` — analyze a discovered but unmapped connection
-- `beautiful serve` — start the web visualization UI
+- `beautiful scan <path>` — analyze a local repo, discover its integrations. Automatically starts the web UI server and opens the browser.
+- `beautiful explore <name-or-id>` — analyze a discovered but unmapped connection (looks up by name, errors if ambiguous)
+- `beautiful serve` — start the web visualization UI on its own (for viewing a previously built graph)
 - `beautiful export` — export the graph as JSON, SVG, or PNG
 
 **Responsibilities:**
@@ -129,7 +129,7 @@ Zero-config persistence. Stores:
 - **Schema diagrams:** React Flow for database ERD drill-down (inspired by ChartDB)
 - **Database:** SQLite via better-sqlite3
 - **Real-time:** WebSocket (ws library on server, native WebSocket in browser)
-- **AI Analysis:** Claude Code (invoked as subprocess from CLI)
+- **AI Analysis:** Claude Code (invoked as headless subprocess via `claude --print` or Claude SDK; receives repo path + static analysis JSON as context, returns structured JSON of discovered integrations)
 - **Static Analysis:** Custom parsers per manifest type + AST-based import scanning (ts-morph for TS/JS)
 
 ## User Flow
