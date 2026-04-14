@@ -1,0 +1,7 @@
+services:
+  app:
+    image: myapp:latest
+    depends_on:
+      - mysql
+  mysql:
+    image: mysql:8

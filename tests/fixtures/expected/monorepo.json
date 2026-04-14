@@ -1,0 +1,8 @@
+{
+  "integrations": [
+    { "name": "react", "type": "dependency", "confidence": "high" },
+    { "name": "axios", "type": "dependency", "confidence": "high" },
+    { "name": "express", "type": "dependency", "confidence": "high" },
+    { "name": "pg", "type": "dependency", "confidence": "high" }
+  ]
+}

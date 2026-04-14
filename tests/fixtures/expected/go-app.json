@@ -1,0 +1,12 @@
+{
+  "integrations": [
+    { "name": "github.com/gin-gonic/gin", "type": "dependency", "confidence": "high" },
+    { "name": "github.com/jackc/pgx/v5", "type": "dependency", "confidence": "high" },
+    { "name": "github.com/redis/go-redis/v9", "type": "dependency", "confidence": "high" },
+    { "name": "github.com/aws/aws-sdk-go-v2", "type": "dependency", "confidence": "high" },
+    { "name": "google.golang.org/grpc", "type": "dependency", "confidence": "high" },
+    { "name": "golang:1.21-alpine", "type": "dependency", "confidence": "high" },
+    { "name": "PostgreSQL", "type": "database", "confidence": "medium" },
+    { "name": "Redis", "type": "database", "confidence": "medium" }
+  ]
+}

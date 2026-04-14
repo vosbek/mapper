@@ -1,0 +1,13 @@
+{
+  "integrations": [
+    { "name": "express", "type": "dependency", "confidence": "high" },
+    { "name": "stripe", "type": "api", "confidence": "high" },
+    { "name": "pg", "type": "dependency", "confidence": "high" },
+    { "name": "ioredis", "type": "dependency", "confidence": "high" },
+    { "name": "@aws-sdk/client-s3", "type": "dependency", "confidence": "high" },
+    { "name": "PostgreSQL", "type": "database", "confidence": "high" },
+    { "name": "Redis", "type": "database", "confidence": "high" },
+    { "name": "S3", "type": "storage", "confidence": "medium" },
+    { "name": "auth.internal.company.com", "type": "service", "confidence": "medium" }
+  ]
+}

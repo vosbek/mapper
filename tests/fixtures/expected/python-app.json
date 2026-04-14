@@ -1,0 +1,15 @@
+{
+  "integrations": [
+    { "name": "flask", "type": "dependency", "confidence": "high" },
+    { "name": "sqlalchemy", "type": "dependency", "confidence": "high" },
+    { "name": "celery", "type": "dependency", "confidence": "high" },
+    { "name": "redis", "type": "dependency", "confidence": "high" },
+    { "name": "boto3", "type": "dependency", "confidence": "high" },
+    { "name": "requests", "type": "dependency", "confidence": "high" },
+    { "name": "PostgreSQL", "type": "database", "confidence": "medium" },
+    { "name": "Redis", "type": "database", "confidence": "medium" },
+    { "name": "api.stripe.com", "type": "api", "confidence": "medium" },
+    { "name": "postgres:16", "type": "database", "confidence": "high" },
+    { "name": "redis:7", "type": "database", "confidence": "high" }
+  ]
+}

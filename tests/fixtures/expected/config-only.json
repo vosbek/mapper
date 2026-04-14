@@ -1,0 +1,7 @@
+{
+  "integrations": [
+    { "name": "api.external.com", "type": "api", "confidence": "medium" },
+    { "name": "MySQL", "type": "database", "confidence": "medium" },
+    { "name": "mysql:8", "type": "database", "confidence": "high" }
+  ]
+}

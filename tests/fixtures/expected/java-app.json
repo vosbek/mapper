@@ -1,0 +1,8 @@
+{
+  "integrations": [
+    { "name": "spring-boot-starter-web", "type": "dependency", "confidence": "high" },
+    { "name": "spring-boot-starter-data-jpa", "type": "dependency", "confidence": "high" },
+    { "name": "postgresql", "type": "dependency", "confidence": "high" },
+    { "name": "spring-kafka", "type": "dependency", "confidence": "high" }
+  ]
+}

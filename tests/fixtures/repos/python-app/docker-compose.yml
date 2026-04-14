@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    depends_on:
+      - db
+      - redis
+      - worker
+  db:
+    image: postgres:16
+  redis:
+    image: redis:7
+  worker:
+    build: .
+    command: celery -A tasks worker
